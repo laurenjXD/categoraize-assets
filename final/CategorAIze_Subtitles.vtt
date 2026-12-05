@@ -162,6 +162,9 @@ Orders wins at 0.47. The system recognizes it as a delivery update.
 00:04:33.394 --> 00:04:41.394
 Then, deadline detection. The Bi-LSTM-CRF scans every token. Most are tagged O, which is outside any entity,
 
+00:04:41.394 --> 00:04:47.394
+but today it gets tagged B-DATE, a deadline detected right there. That adds two points to the priority score.
+
 00:04:50.394 --> 00:04:55.394
 Now finally, the complete score. Category base, deadline boost, sender role, VIP flag.
 

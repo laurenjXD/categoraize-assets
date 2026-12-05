@@ -215,74 +215,78 @@ Orders wins at 0.47. The system recognizes it as a delivery update.
 Then, deadline detection. The Bi-LSTM-CRF scans every token. Most are tagged O, which is outside any entity,
 
 55
+00:04:41,394 --> 00:04:47,394
+but today it gets tagged B-DATE, a deadline detected right there. That adds two points to the priority score.
+
+56
 00:04:50,394 --> 00:04:55,394
 Now finally, the complete score. Category base, deadline boost, sender role, VIP flag.
 
-56
+57
 00:04:55,394 --> 00:05:01,394
 Everything adds up to the final priority badge you see in the inbox. This isn't a rule engine.
 
-57
+58
 00:05:01,394 --> 00:05:07,394
 Each component is a trained model. The only thing you configure is who gets a role boost in contacts.
 
-58
+59
 00:05:09,194 --> 00:05:12,194
 Here are three semantically identical emails.
 
-59
+60
 00:05:12,194 --> 00:05:15,694
 One in English, one in Filipino, one in Taglish.
 
-60
+61
 00:05:24,194 --> 00:05:28,194
 SBERT was trained on over 50 languages simultaneously.
 
-61
+62
 00:05:28,194 --> 00:05:33,194
 So, send the report in English, ipadala ang ulat in Filipino
 
-62
+63
 00:05:33,194 --> 00:05:35,194
 and pls send the rpt in Taglish
 
-63
+64
 00:05:35,194 --> 00:05:37,994
 all mapped to roughly the same point in embedding space.
 
-64
+65
 00:05:39,794 --> 00:05:42,794
 Say this email was classified as meetings,
 
-65
+66
 00:05:42,794 --> 00:05:44,794
 but it's actually a work task.
 
-66
+67
 00:05:44,794 --> 00:05:47,794
 One click on correct label, select the right category,
 
-67
+68
 00:05:47,794 --> 00:05:49,794
 and the Rocchio update fires immediately.
 
-68
+69
 00:05:49,794 --> 00:05:53,794
 The work tasks centroid shifts 20% toward this email's embedding.
 
-69
+70
 00:05:56,794 --> 00:05:58,794
 Both are renormalized,
 
-70
+71
 00:05:58,794 --> 00:06:01,794
 and the classifier is already smarter for the next email.
 
-71
+72
 00:06:01,794 --> 00:06:06,794
 Every correction you make trains the system for everyone on the same inbox.
 
-72
+73
 00:06:09,094 --> 00:06:14,894
 CategorAIze Motolingual Adaptive Life, Built for Philippine academic email contexts.
 
