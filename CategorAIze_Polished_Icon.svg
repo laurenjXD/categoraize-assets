@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="CategorAIze polished envelope icon">
+<defs>
+<linearGradient id="purple" x2="0" y2="1"><stop stop-color="#c64bf5"/><stop offset=".55" stop-color="#9224d9"/><stop offset="1" stop-color="#5c12b6"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe64c"/><stop offset=".55" stop-color="#ffbd0b"/><stop offset="1" stop-color="#ff9500"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#32ccff"/><stop offset=".52" stop-color="#078df0"/><stop offset="1" stop-color="#0750c7"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#79f65b"/><stop offset="1" stop-color="#00ad39"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#4e1696"/><stop offset="1" stop-color="#260f66"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#eeedff"/><stop offset="1" stop-color="#cbc7ff"/></linearGradient>
+<linearGradient id="front" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d4ff"/></linearGradient>
+<linearGradient id="at" x2="0" y2="1"><stop stop-color="#921dff"/><stop offset="1" stop-color="#4b0cc6"/></linearGradient>
+</defs>
+<!-- orbital ring -->
+<path d="M182 719 C30 877 60 997 249 933 M813 363 C1024 257 1058 495 891 643" fill="none" stroke="#b575f4" stroke-width="34" stroke-linecap="round"/>
+<!-- stars -->
+<path d="M834 90 Q852 157 908 174 Q852 191 834 260 Q815 192 758 174 Q817 156 834 90Z" fill="#7615ee"/>
+<path d="M939 204 Q951 250 992 263 Q951 277 939 322 Q926 276 884 263 Q927 249 939 204Z" fill="#7615ee"/>
+<!-- rear envelope -->
+<path d="M157 467 Q157 442 178 423 L430 211 Q497 158 559 213 L830 428 Q850 444 850 468 L850 865 Q850 921 793 921 L212 921 Q157 921 157 865Z" fill="url(#edge)"/>
+<!-- purple folder -->
+<path d="M249 354 L280 226 Q290 188 335 188 L462 188 Q482 188 500 204 L536 237 L686 237 Q751 237 751 299 L751 567 L249 567Z" fill="url(#purple)" stroke="#b84af4" stroke-width="12" stroke-linejoin="round"/>
+<g fill="#fff"><circle cx="358" cy="263" r="24"/><circle cx="412" cy="275" r="19"/><path d="M316 331 Q318 293 359 293 Q399 293 401 331Z M397 331 Q398 303 423 302 Q451 304 453 331Z"/></g>
+<!-- gold folder -->
+<path d="M226 563 L226 382 Q226 330 284 330 L694 330 Q751 330 751 389 L751 594Z" fill="url(#gold)" stroke="#ffc52e" stroke-width="12"/>
+<g fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><rect x="311" y="370" width="83" height="77" rx="12"/><path d="M313 393 H391 M332 362 V382 M373 362 V382"/></g>
+<g fill="white"><circle cx="331" cy="412" r="5"/><circle cx="353" cy="412" r="5"/><circle cx="376" cy="412" r="5"/><circle cx="331" cy="432" r="5"/><circle cx="353" cy="432" r="5"/><circle cx="376" cy="432" r="5"/></g>
+<!-- blue folder -->
+<path d="M240 657 L240 506 Q240 449 301 449 L728 449 Q786 449 786 510 L786 689Z" fill="url(#blue)" stroke="#43cfff" stroke-width="12"/>
+<!-- briefcase -->
+<g fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><rect x="328" y="522" width="129" height="70" rx="13"/><path d="M365 520 V505 Q365 494 376 494 H408 Q420 494 420 505 V520 M332 548 L390 570 L452 548"/><rect x="381" y="559" width="20" height="19" rx="6" fill="white" stroke="none"/></g>
+<!-- green folder -->
+<path d="M334 705 Q358 663 414 663 H480 Q506 663 532 628 L555 598 Q579 571 624 571 L779 571 Q821 571 829 607 L831 739 L343 753Z" fill="url(#green)" stroke="#75ef63" stroke-width="13"/>
+<!-- side flaps -->
+<path d="M172 515 L476 736 L176 906 Q164 889 164 858 L164 527 Q164 520 172 515Z" fill="url(#paper)" stroke="#35147c" stroke-width="15" stroke-linejoin="round"/>
+<path d="M839 515 L538 736 L834 907 Q847 889 847 857 L847 527 Q847 520 839 515Z" fill="url(#paper)" stroke="#35147c" stroke-width="15" stroke-linejoin="round"/>
+<!-- front flap, smooth white edging -->
+<path d="M177 865 L464 652 Q509 616 552 650 L837 864 Q822 919 773 919 H237 Q191 919 177 865Z" fill="url(#front)" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+<path d="M177 865 Q187 919 238 919 H773 Q826 919 837 865" fill="none" stroke="#301073" stroke-width="18" stroke-linecap="round"/>
+<!-- @ symbol -->
+<text x="505" y="840" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="205" font-weight="700" fill="url(#at)">@</text>
+</svg>
