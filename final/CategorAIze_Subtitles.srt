@@ -1,0 +1,288 @@
+1
+00:00:42,094 --> 00:00:46,294
+How do you manage an inbox that speaks three languages at once?
+
+2
+00:00:46,294 --> 00:00:50,894
+English, Filipino, and Taglish, all arriving at the same time.
+
+3
+00:00:50,894 --> 00:00:56,394
+This is CategorAIze, a multilingual email categorization and prioritization system
+
+4
+00:00:56,394 --> 00:01:00,094
+using natural language processing that reads your email,
+
+5
+00:01:00,094 --> 00:01:04,294
+understands it in any language you write, and tells you exactly what to do next.
+
+6
+00:01:05,594 --> 00:01:07,294
+This is a priority inbox.
+
+7
+00:01:07,294 --> 00:01:09,094
+The main view of CategorAIze.
+
+8
+00:01:09,094 --> 00:01:12,194
+Every email you receive gets categorized automatically.
+
+9
+00:01:12,194 --> 00:01:13,594
+You define the categories
+
+10
+00:01:13,594 --> 00:01:15,694
+and the system learns what each one looks like
+
+11
+00:01:15,694 --> 00:01:17,494
+from your labeled examples.
+
+12
+00:01:17,494 --> 00:01:20,394
+Each email also gets a priority score from P5,
+
+13
+00:01:20,394 --> 00:01:22,294
+most urgent, down to P1.
+
+14
+00:01:23,594 --> 00:01:27,594
+Opening an email shows you exactly why it was ranked the way it was.
+
+15
+00:01:27,594 --> 00:01:33,594
+Right here, you can see the category the system assigned, the priority score, and the deadline it detected.
+
+16
+00:01:33,594 --> 00:01:37,594
+All computed in real time the moment the email arrived.
+
+17
+00:01:38,594 --> 00:01:41,594
+The Contacts page is where sender roles are configured.
+
+18
+00:01:41,594 --> 00:01:44,994
+When an email comes in from a professor or department head,
+
+19
+00:01:44,994 --> 00:01:47,994
+the system gives it an automatic priority boost.
+
+20
+00:01:47,994 --> 00:01:51,594
+This is part of the scoring, it's not just what an email says,
+
+21
+00:01:51,594 --> 00:01:52,594
+but who sent it.
+
+22
+00:01:54,094 --> 00:01:58,794
+And this is the Classifier Tester. Type any email text and the system returns live
+
+23
+00:01:58,794 --> 00:02:03,094
+SBERT output: the category it assigns, the detected language,
+
+24
+00:02:03,094 --> 00:02:06,994
+similarity scores for every category, and response latency.
+
+25
+00:02:06,994 --> 00:02:10,994
+This is how you verify the model is reading your emails the way you expect.
+
+26
+00:02:12,594 --> 00:02:18,388
+Now, here's what happens inside the systems the moment an email arrives.
+
+27
+00:02:18,388 --> 00:02:19,323
+Step 1.
+
+28
+00:02:19,323 --> 00:02:25,584
+The email text is embedded using SBERT, specifically paraphrase-multilingual-MiniLM-L12-v2.
+
+29
+00:02:25,584 --> 00:02:31,566
+This model converts your email into a 384 dimensional vector, a point in space, and the point
+
+30
+00:02:31,566 --> 00:02:34,369
+is compared to the centroid of each category.
+
+31
+00:02:34,369 --> 00:02:36,519
+Now, watch the bars.
+
+32
+00:02:36,519 --> 00:02:40,912
+Each one is the cosine similarity between this email and that category's learned center.
+
+33
+00:02:40,912 --> 00:02:42,781
+The highest score wins.
+
+34
+00:02:51,005 --> 00:02:56,519
+Now, moving on to step 2, which is the Bi-LSTM-CRF tagger which identifies tasks
+
+35
+00:02:56,519 --> 00:02:57,454
+and deadlines.
+
+36
+00:02:57,454 --> 00:03:01,659
+In our example, could you review slides 6 and 7 next week?
+
+37
+00:03:01,659 --> 00:03:07,454
+The task is tagged as B-Task and I-Task, while next week is tagged as B-Date and I-Date.
+
+38
+00:03:07,454 --> 00:03:09,136
+Everything else is tagged as O.
+
+39
+00:03:12,874 --> 00:03:17,454
+The model learns these patterns from annotated taglish, filipino, and English examples
+
+40
+00:03:17,454 --> 00:03:19,697
+without fixed rules or keywords.
+
+41
+00:03:19,697 --> 00:03:22,874
+Step 3 is Rocchio feedback, which makes the system adaptive.
+
+42
+00:03:22,874 --> 00:03:26,893
+When you correct an email's category, the correct centroid moves closer using
+
+43
+00:03:26,893 --> 00:03:32,594
+alpha 0.20, while the incorrect one moves away using beta 0.15.
+
+44
+00:03:32,594 --> 00:03:37,734
+This requires only 384 floating-point operations with no GPU, no retraining, the transformer
+
+45
+00:03:37,734 --> 00:03:39,229
+stays frozen.
+
+46
+00:03:39,229 --> 00:03:40,912
+Only the centroid positions change.
+
+47
+00:03:42,894 --> 00:03:46,894
+Now let's watch all three algorithms work together on a real email.
+
+48
+00:03:47,294 --> 00:03:51,094
+The inbox is live and these are actual emails flowing through the system.
+
+49
+00:03:51,294 --> 00:03:55,794
+Each row shows the category, the priority badge, and the computed score.
+
+50
+00:03:56,794 --> 00:04:03,494
+Now clicking into an email opens the full breakdown. The system shows you its work. The SBERT category match,
+
+51
+00:04:03,494 --> 00:04:10,394
+the BIO-detected deadline, the sender role weight, and the final priority score all computed in one pipeline pass.
+
+52
+00:04:11,394 --> 00:04:20,394
+Now, this email is a Lazada parcel notification written in Taglish. SBERT encodes it and compares against every category centroid.
+
+53
+00:04:20,394 --> 00:04:26,394
+Orders wins at 0.47. The system recognizes it as a delivery update.
+
+54
+00:04:33,394 --> 00:04:41,394
+Then, deadline detection. The Bi-LSTM-CRF scans every token. Most are tagged O, which is outside any entity,
+
+55
+00:04:50,394 --> 00:04:55,394
+Now finally, the complete score. Category base, deadline boost, sender role, VIP flag.
+
+56
+00:04:55,394 --> 00:05:01,394
+Everything adds up to the final priority badge you see in the inbox. This isn't a rule engine.
+
+57
+00:05:01,394 --> 00:05:07,394
+Each component is a trained model. The only thing you configure is who gets a role boost in contacts.
+
+58
+00:05:09,194 --> 00:05:12,194
+Here are three semantically identical emails.
+
+59
+00:05:12,194 --> 00:05:15,694
+One in English, one in Filipino, one in Taglish.
+
+60
+00:05:24,194 --> 00:05:28,194
+SBERT was trained on over 50 languages simultaneously.
+
+61
+00:05:28,194 --> 00:05:33,194
+So, send the report in English, ipadala ang ulat in Filipino
+
+62
+00:05:33,194 --> 00:05:35,194
+and pls send the rpt in Taglish
+
+63
+00:05:35,194 --> 00:05:37,994
+all mapped to roughly the same point in embedding space.
+
+64
+00:05:39,794 --> 00:05:42,794
+Say this email was classified as meetings,
+
+65
+00:05:42,794 --> 00:05:44,794
+but it's actually a work task.
+
+66
+00:05:44,794 --> 00:05:47,794
+One click on correct label, select the right category,
+
+67
+00:05:47,794 --> 00:05:49,794
+and the Rocchio update fires immediately.
+
+68
+00:05:49,794 --> 00:05:53,794
+The work tasks centroid shifts 20% toward this email's embedding.
+
+69
+00:05:56,794 --> 00:05:58,794
+Both are renormalized,
+
+70
+00:05:58,794 --> 00:06:01,794
+and the classifier is already smarter for the next email.
+
+71
+00:06:01,794 --> 00:06:06,794
+Every correction you make trains the system for everyone on the same inbox.
+
+72
+00:06:09,094 --> 00:06:14,894
+CategorAIze Motolingual Adaptive Life, Built for Philippine academic email contexts.
+
